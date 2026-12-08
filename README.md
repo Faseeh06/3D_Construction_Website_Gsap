@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 3D Construction Website
 
-## Getting Started
+An animated landing page for a construction company, built with Next.js, GSAP and Framer Motion. It has a preloader, smooth scroll-driven animations, a curved slide-in navigation menu and a dark/light theme toggle.
 
-First, run the development server:
+## Features
+
+- **Preloader** animated with Framer Motion before the page appears.
+- **Scroll animations** powered by GSAP.
+- **Curved navigation menu** with magnetic, rounded buttons.
+- **Dark and light themes**, saved to `localStorage`.
+- **Page sections:** Landing, Expertise, Services, Feedback, FAQ, Contact and Footer.
+
+## Tech stack
+
+| Area       | Tools                                  |
+| ---------- | -------------------------------------- |
+| Framework  | Next.js 14 (App Router), React 18      |
+| Animation  | GSAP, Framer Motion                    |
+| Styling    | Tailwind CSS 4, Sass (CSS Modules)     |
+| Deployment | Vercel                                 |
+
+## Getting started
+
+Requirements: Node.js 18 or newer and npm 8 or newer.
 
 ```bash
+git clone https://github.com/Faseeh06/3D_Construction_Website_Gsap.git
+cd 3D_Construction_Website_Gsap
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Command         | Description                                     |
+| --------------- | ----------------------------------------------- |
+| `npm run dev`   | Start the development server.                   |
+| `npm run build` | Build the app for production.                   |
+| `npm run start` | Serve the production build.                     |
+| `npm run lint`  | Run ESLint.                                     |
+| `npm run clean` | Delete `node_modules` and the lockfile, then reinstall. |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                # App Router entry: layout.jsx, page.jsx, globals.css
+├── common/             # Reusable UI: Magnetic, RoundedButton
+└── components/
+    ├── header/         # Header, nav menu (Curve, Link) and ThemeProvider
+    ├── Preloader/
+    ├── landing/
+    ├── ExpertiseSection/
+    ├── ServicesSection/
+    ├── FeedbackSection/
+    ├── FAQSection/
+    ├── ContactSection/
+    └── Footer/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Each component folder holds a `page.jsx` (or `index.jsx`) and a `style.module.scss`. Some also have an `animation.js` with their GSAP or Framer Motion animations.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The project is set up for [Vercel](https://vercel.com). Build settings are in `vercel.json` and npm settings are in `.npmrc`. Import the repository in Vercel to deploy it.
